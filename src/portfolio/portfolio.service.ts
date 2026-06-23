@@ -82,7 +82,8 @@ export class PortfolioService {
             { value: 'Unit', label: 'Test Coverage' },
           ],
           stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Jest', 'React Testing Library', 'Fetch API'],
-          linkLabel: 'Live',
+          linkLabel: 'Code',
+          linkHref: 'https://github.com/Revou-FSSE-Oct25/milestone-3-BudiArief2806.git',
         },
         {
           title: 'RevoBank Backend API',
@@ -103,6 +104,7 @@ export class PortfolioService {
           ],
           stack: ['NestJS', 'Prisma ORM', 'PostgreSQL', 'JWT', 'Swagger OpenAPI', 'Jest', 'TypeScript', 'Bcrypt'],
           linkLabel: 'Code',
+          linkHref: 'https://github.com/Revou-FSSE-Oct25/milestone-4-BudiArief2806.git',
         },
         {
           title: 'DIABSTROK HOSPITAL',
