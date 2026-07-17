@@ -21,11 +21,25 @@ export interface SkillGroup {
   skills: string[];
 }
 
+export interface TechnicalSkill {
+  name: string;
+  badge: string;
+  iconSrc?: string;
+}
+
+export interface TechnicalSkillGroup {
+  title: string;
+  icon: string;
+  skills: TechnicalSkill[];
+}
+
 export interface Education {
   institution: string;
   period: string;
   program: string;
   description?: string;
+  logoSrc?: string;
+  logoAlt?: string;
   tone: Tone;
 }
 
@@ -34,6 +48,19 @@ export interface Certification {
   issuer: string;
   period: string;
   tone: Tone;
+  linkHref?: string;
+}
+
+export interface ProjectGalleryImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface ProjectVideo {
+  src: string;
+  title: string;
+  caption?: string;
 }
 
 export interface RevoProject {
@@ -48,6 +75,9 @@ export interface RevoProject {
   stack: string[];
   linkLabel?: string;
   linkHref?: string;
+  imageHref?: string;
+  galleryImages?: ProjectGalleryImage[];
+  video?: ProjectVideo;
 }
 
 export interface ContactLink {
@@ -70,6 +100,7 @@ export interface Portfolio {
   stats: Stat[];
   experience: Experience[];
   skillGroups: SkillGroup[];
+  technicalSkillGroups: TechnicalSkillGroup[];
   education: Education[];
   revoProjects: RevoProject[];
   certifications: Certification[];

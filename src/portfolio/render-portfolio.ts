@@ -1,4 +1,4 @@
-import { Certification, Education, Experience, Portfolio, RevoProject, SkillGroup, Stat } from './portfolio.types';
+import { Certification, Education, Experience, Portfolio, RevoProject, SkillGroup, Stat, TechnicalSkillGroup } from './portfolio.types';
 
 const escapeHtml = (value: string): string =>
   value
@@ -34,7 +34,7 @@ const renderExperience = (items: Experience[]): string => `
             <time>${escapeHtml(item.period)}</time>
             <h3>${escapeHtml(item.role)}</h3>
             <p class="company">${escapeHtml(item.company)}</p>
-            <p>${escapeHtml(item.achievements[0] ?? '')}</p>
+            ${item.achievements.map((achievement) => `<p>${escapeHtml(achievement)}</p>`).join('')}
           </article>
         `,
       )
@@ -70,6 +70,7 @@ const renderEducation = (items: Education[]): string => `
         return `
           <${tagName} class="feature-card${isRevoU ? ' education-link' : ''}"${linkAttributes}>
             <div class="feature-visual">
+              ${item.logoSrc ? `<img class="education-logo" src="${escapeHtml(item.logoSrc)}" alt="${escapeHtml(item.logoAlt ?? `${item.institution} logo`)}" />` : ''}
               <span>${escapeHtml(item.period)}</span>
             </div>
             <h3>${escapeHtml(item.institution)}</h3>
@@ -83,6 +84,45 @@ const renderEducation = (items: Education[]): string => `
   </div>
 `;
 
+const renderProjectGallery = (project: RevoProject): string => {
+  if (!project.galleryImages?.length) {
+    return '';
+  }
+
+  return `
+    <div class="project-gallery" aria-label="${escapeHtml(project.title)} gallery">
+      ${project.galleryImages
+        .map(
+          (image) => `
+            <figure class="project-gallery-item">
+              <a href="${escapeHtml(image.src)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(image.alt)}">
+                <img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" loading="lazy" />
+              </a>
+              ${image.caption ? `<figcaption>${escapeHtml(image.caption)}</figcaption>` : ''}
+            </figure>
+          `,
+        )
+        .join('')}
+    </div>
+  `;
+};
+
+const renderProjectVideo = (project: RevoProject): string => {
+  if (!project.video) {
+    return '';
+  }
+
+  return `
+    <figure class="project-video">
+      <video controls preload="metadata" playsinline aria-label="${escapeHtml(project.video.title)}">
+        <source src="${escapeHtml(project.video.src)}" type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+      ${project.video.caption ? `<figcaption>${escapeHtml(project.video.caption)}</figcaption>` : ''}
+    </figure>
+  `;
+};
+
 const renderProjects = (projects: RevoProject[]): string => `
   <div class="project-tabs" aria-label="Project categories">
     <button class="project-tab active" type="button" data-project-filter="RevoU">RevoU</button>
@@ -95,13 +135,19 @@ const renderProjects = (projects: RevoProject[]): string => `
         (project) => `
           <article class="project-card tone-${project.tone}" data-project-group="${escapeHtml(project.group)}">
             <div class="project-head">
-              <div class="project-icon" aria-hidden="true">&lt;&gt;</div>
+              ${
+                project.imageHref
+                  ? `<a class="project-folder" href="${escapeHtml(project.imageHref)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(project.title)} project image"><span aria-hidden="true"></span></a>`
+                  : '<div class="project-folder" aria-hidden="true"><span></span></div>'
+              }
               <div>
                 <h3>${escapeHtml(project.title)}</h3>
                 ${project.subtitle ? `<p>${escapeHtml(project.subtitle)}</p>` : ''}
               </div>
               <span>${escapeHtml(project.category)}</span>
             </div>
+            ${renderProjectVideo(project)}
+            ${renderProjectGallery(project)}
             <ul class="project-list">
               ${project.highlights.map((highlight) => `<li>${escapeHtml(highlight)}</li>`).join('')}
             </ul>
@@ -137,32 +183,63 @@ const renderProjects = (projects: RevoProject[]): string => `
   </div>
 `;
 
-const renderAchievements = (certifications: Certification[], interests: string[]): string => `
+const renderAchievements = (certifications: Certification[]): string => `
   <div class="achievement-grid">
     ${certifications
-      .map(
-        (item) => `
-          <article class="achievement-card">
+      .map((item) => {
+        const tagName = item.linkHref ? 'a' : 'article';
+        const linkAttributes = item.linkHref
+          ? ` href="${escapeHtml(item.linkHref)}" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeHtml(item.title)} certificate"`
+          : '';
+
+        return `
+          <${tagName} class="achievement-card"${linkAttributes}>
             <span class="achievement-icon" aria-hidden="true">A</span>
             <strong>${escapeHtml(item.title)}</strong>
             <small>${escapeHtml(item.issuer)}</small>
             <p>${escapeHtml(item.period)}</p>
-          </article>
-        `,
-      )
+          </${tagName}>
+        `;
+      })
       .join('')}
-    ${interests
-      .map(
-        (interest) => `
-          <article class="achievement-card">
-            <span class="achievement-icon" aria-hidden="true">I</span>
-            <strong>Hobbies & Interests</strong>
-            <small>Personal learning interest</small>
-            <p>${escapeHtml(interest)}</p>
-          </article>
-        `,
-      )
-      .join('')}
+  </div>
+`;
+
+const renderTechnicalSkills = (groups: TechnicalSkillGroup[]): string => `
+  <div class="technical-card">
+    <div class="technical-title">
+      <span class="technical-title-icon" aria-hidden="true">&lt;/&gt;</span>
+      <h3>Technical Skills:</h3>
+    </div>
+    <div class="technical-rows">
+      ${groups
+        .map(
+          (group) => `
+            <article class="technical-row">
+              <h4>${escapeHtml(group.title)}:</h4>
+              <div class="technical-pills">
+                ${group.skills
+                  .map(
+                    (skill) => `
+                      <span class="technical-pill">
+                        <span>
+                          ${
+                            skill.iconSrc
+                              ? `<img src="${escapeHtml(skill.iconSrc)}" alt="" />`
+                              : escapeHtml(skill.badge)
+                          }
+                        </span>
+                        ${escapeHtml(skill.name)}
+                      </span>
+                    `,
+                  )
+                  .join('')}
+              </div>
+            </article>
+          `,
+        )
+        .join('')}
+    </div>
   </div>
 `;
 
@@ -188,10 +265,6 @@ export const renderPortfolioPage = (portfolio: Portfolio): string => `
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="#home" aria-label="Home">
-        <span>${escapeHtml(portfolio.profile.initials)}</span>
-        <strong>Arief</strong>
-      </a>
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#home">Home</a>
         <a href="#experience">Experience</a>
@@ -247,7 +320,11 @@ export const renderPortfolioPage = (portfolio: Portfolio): string => `
 
           <section id="achievements" class="panel">
             ${sectionTitle('Achievements')}
-            ${renderAchievements(portfolio.certifications, portfolio.interests)}
+            ${renderAchievements(portfolio.certifications)}
+          </section>
+
+          <section id="technical-skills" class="panel">
+            ${renderTechnicalSkills(portfolio.technicalSkillGroups)}
           </section>
         </div>
       </section>

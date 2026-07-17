@@ -15,25 +15,21 @@ export class PortfolioService {
         linkedin: 'https://www.linkedin.com/in/arief-budianto/',
         github: 'https://github.com/BudiArief2806',
         summary:
-          'I am Arief Budianto, with 2 years and 6 months of experience as a Shift Manager at SPBU Shell Deltamas. I managed daily operations, team schedules, and HSSE implementation to ensure work followed company SOP. I also created an internal rule to improve employee discipline and reduce unsafe habits in the work area. I have skills in operations, team leadership, communication, basic web development, and AI Agent usage. I am adaptable, willing to learn new things, and ready to grow in a professional work environment.',
+          'I am Arief Budianto, with 2 years and 6 months of experience as a Shift Manager at SPBU Shell Deltamas. I managed daily operations, team schedules, and HSSE implementation to ensure work followed company SOP. I also created an internal rule to improve employee discipline and reduce unsafe habits in the work area. I am currently developing my skills in Full-Stack Software Engineering at RevoU, focusing on React, Next.js, NestJS, REST API development, PostgreSQL, Prisma ORM, API testing, GitHub, and basic deployment. I have worked on a healthcare application project that helps users access hospital, doctor, room, and booking information through a web-based system. With my operations background and software development training, I am ready to contribute as a Junior Software Engineer or Full-Stack Developer who can combine discipline, problem-solving, and continuous learning in a professional technology team.',
       },
       stats: [
         { value: '2Y 6M', label: 'Shift Manager Experience' },
         { value: '3', label: 'Working Experiences' },
-        { value: '3', label: 'Certifications & Award' },
+        { value: '4', label: 'Certifications & Award' },
       ],
       education: [
-        {
-          institution: 'SMKN 1 Tarumajaya',
-          period: 'Jun 2020',
-          program: 'Teknik Kendaraan Ringan Otomotif',
-          tone: 'cyan',
-        },
         {
           institution: 'Universitas Bani Saleh',
           period: 'Sep 2020 - Present',
           program: 'S1, Teknik Informatika',
           description: 'I am currently studying Informatics Engineering and preparing my thesis for the final exam in August.',
+          logoSrc: '/assets/img/Universitas%20Banisaleh%20.png',
+          logoAlt: 'Universitas Bani Saleh logo',
           tone: 'violet',
         },
         {
@@ -41,6 +37,8 @@ export class PortfolioService {
           period: 'Oct 2025 - Mei 2026',
           program: 'Bootcamp Fullstack Software Engineering',
           description: 'Fullstack software engineering bootcamp focused on modern web development and professional software engineering practice.',
+          logoSrc: '/assets/img/Revou.png',
+          logoAlt: 'RevoU logo',
           tone: 'purple',
         },
       ],
@@ -92,6 +90,14 @@ export class PortfolioService {
           category: 'Backend System',
           period: 'Mar 2026 - Apr 2026',
           tone: 'purple',
+          imageHref: '/assets/img/RevoBank%20Backend%20API.png',
+          galleryImages: [
+            {
+              src: '/assets/img/RevoBank%20Backend%20API.png',
+              alt: 'RevoBank Backend API project preview',
+              caption: 'Backend API preview for secure digital banking services.',
+            },
+          ],
           highlights: [
             'Engineered a production-ready secure digital banking API with NestJS and dual-token JWT authentication.',
             'Designed a scalable PostgreSQL database via Prisma ORM to support atomic financial transactions across core models.',
@@ -113,6 +119,14 @@ export class PortfolioService {
           category: 'Backend System',
           period: 'Jan 2026 - May 2026',
           tone: 'purple',
+          imageHref: '/assets/img/BE%20diabstroke.png',
+          galleryImages: [
+            {
+              src: '/assets/img/BE%20diabstroke.png',
+              alt: 'DBeaver database table view for the DIABSTROK Hospital backend',
+              caption: 'Backend database preview for doctor room availability data.',
+            },
+          ],
           highlights: [
             'Architected a backend system for hospital service workflows using NestJS and serverless Neon PostgreSQL.',
             'Automated scheduled operational tasks with cron jobs to improve backend reliability.',
@@ -134,6 +148,14 @@ export class PortfolioService {
           category: 'Web Application',
           period: 'Jan 2026 - May 2026',
           tone: 'cyan',
+          imageHref: '/assets/img/FE%20diabstroke.png',
+          galleryImages: [
+            {
+              src: '/assets/img/FE%20diabstroke.png',
+              alt: 'DIABSTROK Hospital frontend web application preview',
+              caption: 'Frontend application preview for DIABSTROK Hospital services.',
+            },
+          ],
           highlights: [
             'Developed a responsive hospital service frontend using Next.js 15 App Router and Edge Middleware.',
             'Built interactive dashboards with data visualization for operational monitoring.',
@@ -155,6 +177,14 @@ export class PortfolioService {
           category: 'Operations',
           period: 'May 2023 - Oct 2025',
           tone: 'cyan',
+          imageHref: '/assets/img/HSSE.png',
+          galleryImages: [
+            {
+              src: '/assets/img/HSSE.png',
+              alt: 'HSSE practice preview for Shell Deltamas Shift Operations',
+              caption: 'HSSE practice and shift operations preview.',
+            },
+          ],
           highlights: [
             'Managed employee schedules and daily task distribution to keep operations running consistently.',
             'Delivered SOP and HSSE guidance during daily work to improve team discipline and safety awareness.',
@@ -174,6 +204,14 @@ export class PortfolioService {
           category: 'Customer Operations',
           period: 'Apr 2022 - Apr 2023',
           tone: 'purple',
+          imageHref: '/assets/img/Shell%20Customer%20Service%20%26%20Mechanic%20Support.png',
+          galleryImages: [
+            {
+              src: '/assets/img/Shell%20Customer%20Service%20%26%20Mechanic%20Support.png',
+              alt: 'Shell Customer Service and Mechanic Support preview',
+              caption: 'Customer service and mechanic support preview.',
+            },
+          ],
           highlights: [
             'Served customers politely and professionally during daily transactions.',
             'Recommended suitable products and promotions to support customer needs and sales targets.',
@@ -193,6 +231,11 @@ export class PortfolioService {
           category: 'Personal Learning',
           period: 'Ongoing',
           tone: 'cyan',
+          video: {
+            src: '/assets/video/Mobile%20Hardware%20Repair%20Learning.mp4',
+            title: 'Mobile Hardware Repair Learning demo video',
+            caption: 'Demo video for mobile hardware repair learning.',
+          },
           highlights: [
             'Explores mobile phone hardware repair, component behavior, and basic troubleshooting workflows.',
             'Practices careful problem identification before taking repair or maintenance steps.',
@@ -205,16 +248,55 @@ export class PortfolioService {
           ],
           stack: ['Hardware Troubleshooting', 'Device Analysis', 'Problem Solving', 'Willingness to Learn'],
         },
+        {
+          title: 'IoT Face Recognition Attendance System',
+          subtitle:
+            'Personal project focused on IoT, computer vision, and automated attendance management using Raspberry Pi.',
+          group: 'Personal',
+          category: 'IoT System',
+          period: 'Completed',
+          tone: 'cyan',
+          video: {
+            src: '/assets/video/IoT%20Face%20Recognition%20Attendance%20System.mp4',
+            title: 'IoT Face Recognition Attendance System demo video',
+            caption: 'Demo video for the IoT face recognition attendance system.',
+          },
+          highlights: [
+            'Developed an IoT-based attendance system using Raspberry Pi 4B with PIN authentication and face recognition verification.',
+            'Implemented computer vision using OpenCV and LBPH Face Recognition to identify registered users through camera input.',
+            'Built a web-based interface using Flask for user authentication, attendance monitoring, and system interaction.',
+            'Integrated Google Sheets using Google Apps Script to automatically record attendance data, timestamps, and captured images.',
+          ],
+          metrics: [
+            { value: 'IoT', label: 'Development' },
+            { value: 'Vision', label: 'Computer Vision' },
+            { value: 'Python', label: 'Programming' },
+            { value: 'Hardware', label: 'Integration' },
+            { value: 'Database', label: 'Management' },
+          ],
+          stack: [
+            'IoT System',
+            'Raspberry Pi',
+            'Computer Vision',
+            'OpenCV',
+            'Face Recognition',
+            'Python',
+            'Flask',
+            'Google Sheets API',
+          ],
+        },
       ],
       experience: [
         {
-          role: 'Office Boy / Helper',
-          company: 'PT Abdi Metal Enginering',
-          period: 'Apr 2020 - May 2021',
-          tone: 'cyan',
+          role: 'Shift Manager',
+          company: 'SPBU SHELL Deltamas',
+          period: 'May 2023 - Oct 2025',
+          tone: 'purple',
           achievements: [
-            'Maintained office cleanliness and organized the work area, helping employees work in a clean and comfortable environment.',
-            'Supported daily office operations by preparing rooms, organizing equipment, and helping coworkers when needed.',
+            'Led daily station operations with responsibility for workforce planning, schedule management, task delegation, and operational coordination to support consistent team performance.',
+            'Delivered SOP and HSSE guidance to employees to improve safety awareness, work discipline, and compliance with company standards.',
+            'Created and enforced an internal no-smoking rule in the work area after identifying unsafe habits, helping reduce safety risks and build a safer work environment.',
+            'Monitored customer service quality, workplace cleanliness, and team readiness to maintain daily operational standards and service consistency.',
           ],
         },
         {
@@ -223,21 +305,22 @@ export class PortfolioService {
           period: 'Apr 2022 - Apr 2023',
           tone: 'violet',
           achievements: [
-            'Served customers politely and professionally during daily transactions.',
-            'Offered suitable products and promotions to help customers find the best option.',
-            'Promoted and recommended featured products to increase sales.',
-            'Performed oil changes for motorcycles and cars according to company standards.',
+            'Delivered accurate and efficient customer transactions while maintaining service quality, speed, and customer satisfaction.',
+            'Assisted customers by recommending suitable products and promotions to support better sales and customer needs.',
+            'Supported basic mechanic-related services and helped maintain smooth daily station operations.',
+            'Maintained station cleanliness, product availability, and service standards to create a safe, organized, and positive customer experience.',
           ],
         },
         {
-          role: 'Shift Manager',
-          company: 'SPBU SHELL Deltamas',
-          period: 'May 2023 - Oct 2025',
-          tone: 'purple',
+          role: 'Office boy / Helper',
+          company: 'PT Abdi Metal Engineering',
+          period: 'May 2020 - May 2021',
+          tone: 'cyan',
           achievements: [
-            'Managed employee schedules and daily task distribution.',
-            'Created and enforced a no-smoking rule in the work area after identifying unsafe habits, helping employees follow SOP and reduce safety risks.',
-            'Delivered SOP and HSSE guidance to employees during daily operations, improving team discipline, safety awareness, and compliance with company procedures.',
+            'Maintained workplace cleanliness and organization to support a safe, clean, and comfortable working environment.',
+            'Prepared rooms, tools, and work equipment to ensure daily office and operational activities ran smoothly.',
+            'Supported employees and coworkers with operational needs to improve workplace efficiency.',
+            'Ensured workplace organization and facility readiness to support uninterrupted day-to-day operations.',
           ],
         },
       ],
@@ -257,13 +340,6 @@ export class PortfolioService {
           skills: ['Leadership', 'Communication', 'Problem Solving', 'Adaptability', 'Teamwork', 'Discipline', 'Willingness to Learn'],
         },
         {
-          title: 'Tools',
-          subtitle: 'Daily productivity and development tools',
-          count: 7,
-          tone: 'purple',
-          skills: ['Microsoft Word', 'Microsoft Excel', 'Visual Studio Code', 'GitHub', 'Postman', 'ChatGPT', 'AI Agent'],
-        },
-        {
           title: 'Languages',
           subtitle: 'Communication',
           count: 2,
@@ -271,29 +347,92 @@ export class PortfolioService {
           skills: ['Bahasa Indonesia', 'English basic'],
         },
       ],
+      technicalSkillGroups: [
+        {
+          title: 'Programming Languages',
+          icon: '</>',
+          skills: [
+            { name: 'JavaScript', badge: 'JS', iconSrc: '/assets/img/JavaScript.png' },
+            { name: 'TypeScript', badge: 'TS', iconSrc: '/assets/img/TypeScript.png' },
+          ],
+        },
+        {
+          title: 'Frontend Frameworks',
+          icon: 'R',
+          skills: [
+            { name: 'ReactJs', badge: 'R', iconSrc: '/assets/img/React.png' },
+            { name: 'NextJs', badge: 'N', iconSrc: '/assets/img/next.png' },
+            { name: 'Tailwind', badge: '~', iconSrc: '/assets/img/tailwind.png' },
+          ],
+        },
+        {
+          title: 'Backend Frameworks',
+          icon: 'N',
+          skills: [{ name: 'NestJs', badge: 'N', iconSrc: '/assets/img/nest.png' }],
+        },
+        {
+          title: 'Database Management',
+          icon: 'DB',
+          skills: [
+            { name: 'PostgreSQL', badge: 'PG', iconSrc: '/assets/img/PostgreSQL.png' },
+            { name: 'Prisma ORM', badge: '△', iconSrc: '/assets/img/Prisma.png' },
+            { name: 'Supabase', badge: 'S', iconSrc: '/assets/img/Supabase.png' },
+          ],
+        },
+        {
+          title: 'Version Control System',
+          icon: 'G',
+          skills: [{ name: 'Git', badge: 'G', iconSrc: '/assets/img/Git.png' }],
+        },
+        {
+          title: 'Cloud & Deployment',
+          icon: 'CL',
+          skills: [
+            { name: 'Railway', badge: 'R', iconSrc: '/assets/img/Railway.png' },
+            { name: 'Netlify', badge: 'N', iconSrc: '/assets/img/Netlify.png' },
+            { name: 'Vercel', badge: 'V', iconSrc: '/assets/img/Vercel.png' },
+          ],
+        },
+        {
+          title: 'Software Development Tools',
+          icon: 'TL',
+          skills: [
+            { name: 'Postman', badge: 'P', iconSrc: '/assets/img/postman.png' },
+            { name: 'Swagger', badge: '{}', iconSrc: '/assets/img/swagger.png' },
+          ],
+        },
+      ],
       certifications: [
+        {
+          title: 'Full-Stack Software Engineering',
+          issuer: 'RevoU',
+          period: 'Jun 2026',
+          tone: 'purple',
+          linkHref: 'https://drive.google.com/file/d/1ut7k0IHl5iafrRgrzT8SgTSGRFnKIrEJ/view?usp=sharing',
+        },
         {
           title: 'Database Design - English',
           issuer: 'Oracle Academy',
           period: 'Mar 2026',
           tone: 'cyan',
+          linkHref: 'https://drive.google.com/file/d/12EsEFjopJv6vsNzdF20mvLVu1gFcCGUB/view?usp=sharing',
         },
         {
           title: 'Java Programming - English',
           issuer: 'Oracle Academy',
           period: 'Mar 2026',
           tone: 'violet',
+          linkHref: 'https://drive.google.com/file/d/1Vkvl1GKW53faqRSz_Hea5up6hXfaHQST/view?usp=sharing',
         },
         {
           title: 'Best Employee Award',
-          issuer: 'SPBU SHELL Deltamas 2023',
-          period: '2023',
+          issuer: 'SPBU SHELL Deltamas 2024',
+          period: '2024',
           tone: 'purple',
+          linkHref: 'https://drive.google.com/file/d/1zGUQaS2wPrMZm-jJwIS3HeckpA1onoTc/view?usp=drive_link',
         },
       ],
-      interests: [
-        'Interested in mobile phone hardware repair, basic troubleshooting, and learning how devices work.',
-      ],
+      interests: [],
       contact: [
         { label: 'Email', href: 'mailto:arifbudi2806@gmail.com' },
         { label: 'Phone', href: 'tel:087777282806' },
