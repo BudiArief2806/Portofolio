@@ -275,7 +275,7 @@ export const renderPortfolioPage = (portfolio: Portfolio): string => `
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <a class="download-button" href="/assets/files/arief-budianto.docx" download>Download CV</a>
+        <a class="download-button" href="/assets/files/Arief-Budianto_CV%20ATS%20.docx" download>Download CV</a>
         <button class="theme-button" type="button" aria-label="Toggle theme">Moon</button>
       </div>
     </header>
